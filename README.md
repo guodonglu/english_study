@@ -19,6 +19,8 @@ npm run build
 ## CloudBase
 
 - 环境：`tetsenv-d7g1s7lox7b24e463`
+- 线上地址：[Wordloom H5](https://wordloom-tetsenv-d7g1s7lox7b24e463.webapps.tcloudbase.com/)
+- CloudBase 应用：`wordloom`，当前版本：`wordloom-001`
 - 内容集合：`english_lessons`
 - 前端优先读取 CloudBase 课程内容，网络不可用时回退到 `src/data/lesson.ts`
 - 学习进度 MVP 暂存在浏览器 LocalStorage，后续接入登录后再迁移到用户进度集合
