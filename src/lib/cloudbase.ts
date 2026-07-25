@@ -4,24 +4,64 @@ import type { Lesson } from "../types";
 
 const environmentId = import.meta.env.VITE_CLOUDBASE_ENV_ID || "tetsenv-d7g1s7lox7b24e463";
 const app = cloudbase.init({ env: environmentId });
+const auth = app.auth;
 const database = app.database();
 
-export async function loadLesson(): Promise<{ lesson: Lesson; source: "cloudbase" | "fallback" }> {
+let anonymousSessionPromise: Promise<void> | undefined;
+
+async function ensureAnonymousSession(): Promise<void> {
+  if (!anonymousSessionPromise) {
+    anonymousSessionPromise = (async () => {
+      let hasSession = false;
+      try {
+        const sessionResult = await auth.getSession();
+        if (sessionResult.error && !isMissingCredentialsError(sessionResult.error)) {
+          throw sessionResult.error;
+        }
+        hasSession = Boolean(sessionResult.data?.session);
+      } catch (error) {
+        if (!isMissingCredentialsError(error)) throw error;
+      }
+      if (hasSession) return;
+
+      const signInResult = await auth.signInAnonymously();
+      if (signInResult.error) throw signInResult.error;
+    })().catch((error) => {
+      anonymousSessionPromise = undefined;
+      throw error;
+    });
+  }
+
+  return anonymousSessionPromise;
+}
+
+function isMissingCredentialsError(error: unknown): boolean {
+  const values: unknown[] = [error];
+  if (error instanceof Error) values.push(error.message);
+  if (error && typeof error === "object") {
+    const candidate = error as Record<string, unknown>;
+    values.push(candidate.message, candidate.error, candidate.error_description);
+  }
+  return values.some((value) => typeof value === "string" && /credentials\s+not\s+found/i.test(value));
+}
+
+export async function loadLessons(): Promise<{ lessons: Lesson[]; source: "cloudbase" | "fallback" }> {
   try {
+    await ensureAnonymousSession();
     const result = await database
       .collection("english_lessons")
       .where({ published: true })
-      .orderBy("date", "desc")
-      .limit(1)
+      .orderBy("date", "asc")
+      .limit(30)
       .get();
     const data: unknown = result.data;
-    const record: unknown = Array.isArray(data) ? data[0] : undefined;
-    if (isLesson(record)) return { lesson: record, source: "cloudbase" };
+    const records: Lesson[] = Array.isArray(data) ? data.filter(isLesson).sort((left, right) => left.date.localeCompare(right.date)) : [];
+    if (records.length > 0) return { lessons: records, source: "cloudbase" };
   } catch (error) {
-    console.warn("CloudBase lesson request failed; using bundled lesson.", error);
+    console.warn("CloudBase lessons request failed; using bundled lesson.", error);
   }
 
-  return { lesson: fallbackLesson, source: "fallback" };
+  return { lessons: [fallbackLesson], source: "fallback" };
 }
 
 function isLesson(value: unknown): value is Lesson {

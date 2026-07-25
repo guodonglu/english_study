@@ -1,27 +1,41 @@
-import { BookOpen, Home, PenLine, TextQuote, Volume2 } from "lucide-react";
-import type { Lesson, LessonProgress, LessonView } from "../types";
+import { BookOpen, ChevronLeft, ChevronRight, Home, ListOrdered, PenLine, TextQuote } from "lucide-react";
+import { SpeechRateControl } from "./SpeechRateControl";
+import { Button } from "./ui/button";
+import { Progress } from "./ui/progress";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
+import { getLessonNumber } from "../lib/dates";
+import type { Lesson, LessonProgress, LessonView, SpeechRate } from "../types";
 
 interface AppShellProps {
   children: React.ReactNode;
+  lessons: Lesson[];
   lesson: Lesson;
   progress: LessonProgress;
   view: LessonView;
+  speechRate: SpeechRate;
+  onSpeechRateChange: (value: SpeechRate) => void;
   onChangeView: (view: LessonView) => void;
+  onChangeLesson: (lessonId: string) => void;
   source: "cloudbase" | "fallback";
 }
 
 const navItems: Array<{ view: LessonView; label: string; shortLabel: string; icon: typeof Home }> = [
-  { view: "today", label: "今日课程", shortLabel: "今日", icon: Home },
+  { view: "today", label: "学习首页", shortLabel: "首页", icon: Home },
   { view: "words", label: "单词练习", shortLabel: "单词", icon: BookOpen },
   { view: "article", label: "语境阅读", shortLabel: "文章", icon: TextQuote },
   { view: "dictation", label: "默写挑战", shortLabel: "默写", icon: PenLine },
 ];
 
-export function AppShell({ children, lesson, progress, view, onChangeView, source }: AppShellProps) {
+export function AppShell({ children, lessons, lesson, progress, view, speechRate, onSpeechRateChange, onChangeView, onChangeLesson, source }: AppShellProps) {
+  const currentLessonIndex = Math.max(0, lessons.findIndex((item) => item.lessonId === lesson.lessonId));
+  const changeLessonByIndex = (index: number) => {
+    const nextLesson = lessons[index];
+    if (nextLesson) onChangeLesson(nextLesson.lessonId);
+  };
   const totalActivities = 3;
   const completedActivities = [
     progress.viewedWords.length === lesson.words.length,
-    progress.shadowedSentences.length > 0,
+    progress.listenedSentences.length === lesson.article.sentences.length,
     progress.dictationCompleted,
   ].filter(Boolean).length;
   const progressPercent = Math.round((completedActivities / totalActivities) * 100);
@@ -69,29 +83,43 @@ export function AppShell({ children, lesson, progress, view, onChangeView, sourc
               <span>今日完成度</span>
               <span>{progressPercent}%</span>
             </div>
-            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-paper/15">
-              <div className="h-full rounded-full bg-honey transition-all duration-700" style={{ width: `${progressPercent}%` }} />
-            </div>
+            <Progress value={progressPercent} className="mt-3" aria-label={`今日完成度 ${progressPercent}%`} />
             <p className="mt-4 text-xs leading-relaxed text-paper/60">把今天的几个词，放进一段真正能读懂的故事里。</p>
           </div>
         </aside>
 
-        <main className="relative min-w-0 flex-1 pb-24 lg:pb-10">
-          <header className="flex items-center justify-between px-5 pb-5 pt-6 sm:px-8 lg:px-12 lg:pt-9">
-            <div className="flex items-center gap-3 lg:hidden">
+        <main className="relative min-w-0 flex-1 pb-28 lg:pb-10">
+          <header className="space-y-3 px-4 pb-5 pt-5 sm:px-8 lg:px-12 lg:pt-8">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 lg:hidden">
               <div className="brand-mark brand-mark-small"><span>W</span></div>
               <span className="font-display text-lg">Wordloom</span>
-            </div>
-            <div className="hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-ink/40 lg:flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-sage" />
-              Lesson 01 / {source === "cloudbase" ? "Live content" : "Offline preview"}
-            </div>
-            <div className="ml-auto flex items-center gap-3">
-              <div className="hidden items-center gap-2 rounded-full border border-ink/10 bg-white/50 px-3 py-2 text-xs text-ink/55 sm:flex">
-                <Volume2 size={14} />
-                <span>音频已就绪</span>
               </div>
-              <div className="avatar">L</div>
+              <div className="hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-ink/40 lg:flex">
+                <span className="h-1.5 w-1.5 rounded-full bg-sage" />
+                Lesson {getLessonNumber(lesson.lessonId)} / {source === "cloudbase" ? "Live content" : "Offline preview"}
+              </div>
+              <div className="avatar ml-auto">L</div>
+            </div>
+            <div className="sequence-selector w-full">
+              <ListOrdered size={15} />
+              <Button type="button" variant="ghost" size="icon" className="sequence-step" onClick={() => changeLessonByIndex(currentLessonIndex - 1)} disabled={currentLessonIndex === 0} aria-label="上一天"><ChevronLeft size={14} /></Button>
+              <div className="sequence-selector-copy">
+                <span>课程顺序</span>
+                <Select value={lesson.lessonId} onValueChange={onChangeLesson}>
+                  <SelectTrigger aria-label="按顺序选择课程" className="sequence-select">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="sequence-content">
+                    {lessons.map((item, index) => <SelectItem key={item.lessonId} value={item.lessonId}>{`第 ${String(index + 1).padStart(2, "0")} 天 · ${item.title}`}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <span className="sequence-count">{String(currentLessonIndex + 1).padStart(2, "0")} / {String(lessons.length).padStart(2, "0")}</span>
+              <Button type="button" variant="ghost" size="icon" className="sequence-step" onClick={() => changeLessonByIndex(currentLessonIndex + 1)} disabled={currentLessonIndex === lessons.length - 1} aria-label="下一天"><ChevronRight size={14} /></Button>
+            </div>
+            <div className="flex justify-end">
+              <SpeechRateControl value={speechRate} onChange={onSpeechRateChange} />
             </div>
           </header>
           <div className="px-5 sm:px-8 lg:px-12">{children}</div>

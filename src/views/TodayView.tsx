@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, Check, Clock3, Headphones, PenLine, Sparkles } from "lucide-react";
 import type { Lesson, LessonProgress, LessonView } from "../types";
 import { ProgressRing } from "../components/ProgressRing";
+import { getLessonNumber } from "../lib/dates";
 
 interface TodayViewProps {
   lesson: Lesson;
@@ -24,7 +25,7 @@ export function TodayView({ lesson, progress, onNavigate }: TodayViewProps) {
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-honey">
               <Sparkles size={14} />
-              <span>Today&apos;s chapter</span>
+              <span>Day {getLessonNumber(lesson.lessonId)} / Today&apos;s chapter</span>
             </div>
             <h1 className="mt-5 max-w-[640px] font-display text-[clamp(2.6rem,7vw,5.9rem)] leading-[0.88] tracking-[-0.06em]">把 15 个词，<br /><span className="text-honey">读成一个故事。</span></h1>
             <p className="mt-6 max-w-md text-sm leading-relaxed text-paper/60">今天的主题是 <span className="text-paper">{lesson.theme}</span>。先从一个单词开始，再让它们在文章里彼此遇见。</p>
@@ -45,7 +46,7 @@ export function TodayView({ lesson, progress, onNavigate }: TodayViewProps) {
 
       <section className="grid gap-5 sm:grid-cols-3">
         <ActivityCard icon={<BookOpen size={18} />} index="01" title="词汇预热" description="15 个重点词，先认识，再开口。" progress={wordPercent} accent="honey" onClick={() => onNavigate("words")} />
-        <ActivityCard icon={<Headphones size={18} />} index="02" title="语境阅读" description="一篇短文，把单词放回生活里。" progress={articlePercent} accent="sage" onClick={() => onNavigate("article")} />
+        <ActivityCard icon={<Headphones size={18} />} index="02" title="语境阅读" description="点击句子朗读，调节速度并理解文章。" progress={articlePercent} accent="sage" onClick={() => onNavigate("article")} />
         <ActivityCard icon={<PenLine size={18} />} index="03" title="默写挑战" description="打乱顺序，看看你真正记住了什么。" progress={progress.dictationCompleted ? 100 : 0} accent="coral" onClick={() => onNavigate("dictation")} />
       </section>
 

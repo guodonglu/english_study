@@ -1,4 +1,5 @@
 export type LessonView = "today" | "words" | "article" | "dictation";
+export type SpeechRate = 0.75 | 0.9 | 1 | 1.15;
 
 export interface WordEntry {
   word: string;
@@ -40,10 +41,4 @@ export interface LessonProgress {
   dictationOrder: number[];
   dictationCompleted: boolean;
   dictationCorrect: number;
-}
-
-export interface RecorderState {
-  status: "idle" | "recording" | "ready" | "unsupported" | "error";
-  playbackUrl: string | null;
-  message: string | null;
 }
