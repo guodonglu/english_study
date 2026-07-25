@@ -1,0 +1,42 @@
+import type { Lesson } from "../types";
+
+export const fallbackLesson: Lesson = {
+  lessonId: "day-001",
+  date: "2026-07-25",
+  title: "Small Steps, Wide World",
+  theme: "Build the habit, grow your confidence",
+  difficulty: "初中进阶",
+  estimatedMinutes: 18,
+  words: [
+    { word: "curious", phonetic: "/ˈkjʊəriəs/", pos: "adj.", meaning: "好奇的；求知欲强的", example: "Mia is curious about how birds find their way home.", exampleZh: "米娅很好奇鸟儿是怎样找到回家的路的。" },
+    { word: "improve", phonetic: "/ɪmˈpruːv/", pos: "v.", meaning: "改善；提高", example: "Reading aloud can improve your pronunciation.", exampleZh: "朗读可以改善你的发音。" },
+    { word: "courage", phonetic: "/ˈkʌrɪdʒ/", pos: "n.", meaning: "勇气", example: "It takes courage to speak in front of a class.", exampleZh: "在全班同学面前讲话需要勇气。" },
+    { word: "explore", phonetic: "/ɪkˈsplɔːr/", pos: "v.", meaning: "探索；探究", example: "We explore new ideas when we ask better questions.", exampleZh: "提出更好的问题时，我们就在探索新的想法。" },
+    { word: "routine", phonetic: "/ruːˈtiːn/", pos: "n.", meaning: "日常习惯；常规", example: "A short evening routine helps me stay focused.", exampleZh: "简短的晚间习惯能帮助我保持专注。" },
+    { word: "challenge", phonetic: "/ˈtʃælɪndʒ/", pos: "n./v.", meaning: "挑战；向……发起挑战", example: "Every new word is a small challenge.", exampleZh: "每个新单词都是一个小挑战。" },
+    { word: "patient", phonetic: "/ˈpeɪʃnt/", pos: "adj.", meaning: "有耐心的", example: "Be patient with yourself when a sentence feels difficult.", exampleZh: "当一个句子读起来很难时，要对自己有耐心。" },
+    { word: "notice", phonetic: "/ˈnəʊtɪs/", pos: "v.", meaning: "注意到；察觉", example: "You may notice your progress after a few weeks.", exampleZh: "几周后，你可能会注意到自己的进步。" },
+    { word: "effort", phonetic: "/ˈefət/", pos: "n.", meaning: "努力；付出", example: "Small effort every day can make a big difference.", exampleZh: "每天一点点努力就能带来很大的变化。" },
+    { word: "discover", phonetic: "/dɪˈskʌvə(r)/", pos: "v.", meaning: "发现；发觉", example: "I discover a new way to remember words.", exampleZh: "我发现了一种记单词的新方法。" },
+    { word: "confident", phonetic: "/ˈkɒnfɪdənt/", pos: "adj.", meaning: "自信的", example: "Practice makes me more confident when I speak.", exampleZh: "练习让我说话时更自信。" },
+    { word: "habit", phonetic: "/ˈhæbɪt/", pos: "n.", meaning: "习惯", example: "Learning a little each day can become a useful habit.", exampleZh: "每天学一点可以成为一个有用的习惯。" },
+    { word: "focus", phonetic: "/ˈfəʊkəs/", pos: "v./n.", meaning: "集中注意力；重点", example: "I focus on one sentence at a time.", exampleZh: "我一次专注于一个句子。" },
+    { word: "mistake", phonetic: "/mɪˈsteɪk/", pos: "n.", meaning: "错误", example: "A mistake is a clue that shows what to practice next.", exampleZh: "错误是一条线索，它告诉我们下一步该练什么。" },
+    { word: "progress", phonetic: "/ˈprəʊɡres/", pos: "n.", meaning: "进步；进展", example: "Progress is often quiet, but it is always worth noticing.", exampleZh: "进步常常悄无声息，但总值得被注意。" },
+  ],
+  article: {
+    title: "The Five-Minute Window",
+    sentences: [
+      { en: "Mia was curious about English, but she often felt nervous when she spoke.", zh: "米娅对英语很好奇，但她说英语时经常感到紧张。" },
+      { en: "One Monday, she decided to explore a new routine: five minutes of English every evening.", zh: "一个星期一，她决定探索一种新的习惯：每天晚上学习五分钟英语。" },
+      { en: "Her first challenge was to read one short sentence aloud.", zh: "她遇到的第一个挑战是大声读出一个短句。" },
+      { en: "She made a mistake, took a breath, and tried again.", zh: "她犯了一个错误，深吸了一口气，然后又试了一次。" },
+      { en: "With patience and effort, she began to notice small changes.", zh: "凭借耐心和努力，她开始注意到细小的变化。" },
+      { en: "She could remember more words and focus for a little longer.", zh: "她能记住更多单词，也能专注更长一点的时间。" },
+      { en: "Soon, Mia felt more confident and discovered that progress did not need to be loud.", zh: "很快，米娅更自信了，也发现进步不一定要轰轰烈烈。" },
+      { en: "A small habit, repeated every day, can open a wide world.", zh: "一个每天重复的小习惯，可以打开一个广阔的世界。" },
+    ],
+    fullTranslation: "米娅对英语很好奇，但她说英语时经常感到紧张。有个星期一，她决定探索一种新的习惯：每天晚上学习五分钟。她遇到的第一个挑战是大声读出一个短句。她犯了一个错误，深吸了一口气，然后又试了一次。凭借耐心和努力，她开始注意到细小的变化。她能记住更多单词，也能专注更长一点的时间。很快，米娅更自信了，也发现进步不一定要轰轰烈烈。一个每天重复的小习惯，可以打开一个广阔的世界。",
+  },
+  published: true,
+};
